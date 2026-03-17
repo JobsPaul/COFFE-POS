@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".LoginActivity">
+
+    <View
+        android:id="@+id/viewImageBg"
+        android:layout_width="700dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/coffee_bg_mock"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/viewObjectLogin"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/viewObjectLogin"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/coffe_branch_mock"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/viewImageBg"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <TextView
+        android:id="@+id/textLoginPos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="164dp"
+        android:text="LOGIN POS"
+        android:textSize="50sp"
+        android:textStyle="bold"
+        android:textColor="@color/brown"
+        app:layout_constraintStart_toEndOf="@+id/viewImageBg"
+        app:layout_constraintTop_toBottomOf="@+id/textCoffeeTime" />
+
+    <TextView
+        android:id="@+id/textCoffeeTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="164dp"
+        android:layout_marginTop="148dp"
+        android:text="Coffee Time"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:textColor="@color/brown"
+        app:layout_constraintStart_toEndOf="@+id/viewImageBg"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textUsername"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="88dp"
+        android:layout_marginTop="24dp"
+        android:text="U S E R N A M E"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/brown"
+        app:layout_constraintStart_toEndOf="@+id/viewImageBg"
+        app:layout_constraintTop_toBottomOf="@+id/textWebsite" />
+
+    <TextView
+        android:id="@+id/textPassword"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="88dp"
+        android:layout_marginTop="24dp"
+        android:text="P A S S W O R D"
+        android:textColor="@color/brown"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@+id/viewImageBg"
+        app:layout_constraintTop_toBottomOf="@+id/usernameTextInputLayout" />
+
+    <TextView
+        android:id="@+id/textWebsite"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="280dp"
+        android:text="WWW.COFFETIME.COM"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="@color/brown"
+        app:layout_constraintStart_toEndOf="@+id/viewImageBg"
+        app:layout_constraintTop_toBottomOf="@+id/textLoginPos" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/usernameTextInputLayout"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
+        android:layout_width="400dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:hint="Select as your Username"
+        app:boxStrokeColor="@color/brown"
+        app:hintTextColor="@color/brown"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/viewImageBg"
+        app:layout_constraintTop_toBottomOf="@+id/textUsername"
+        tools:ignore="MissingConstraints">
+
+        <AutoCompleteTextView
+            android:id="@+id/usernameAutoCompleteTextview"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:inputType="none"
+            android:singleLine="true" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/passwordTextInputLayout"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="400dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        app:boxStrokeColor="@color/brown"
+        app:hintTextColor="@color/brown"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/viewImageBg"
+        app:layout_constraintTop_toBottomOf="@+id/textPassword"
+        tools:ignore="MissingConstraints">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/passwordTextInputEditText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:digits="0123456789.,"
+            android:hint="Enter password"
+            android:inputType="number"
+            android:singleLine="true" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+    <Button
+        android:id="@+id/loginButton"
+        android:layout_width="400dp"
+        android:layout_height="60dp"
+        android:layout_marginStart="88dp"
+        android:layout_marginTop="40dp"
+        android:backgroundTint="@color/brown"
+        android:text="SIGN IN"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@+id/viewImageBg"
+        app:layout_constraintTop_toBottomOf="@+id/passwordTextInputLayout" />
+
+    <TextView
+        android:id="@+id/textView6"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:textStyle="bold"
+        android:textColor="@color/brown"
+        android:text="Copyright ©  2010-2022 JobsPaul Company S.L. All rights reserved."
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/viewImageBg" />
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="40dp"
+        android:layout_height="50dp"
+        app:layout_constraintBottom_toTopOf="@+id/textLoginPos"
+        app:layout_constraintStart_toEndOf="@+id/textCoffeeTime"
+        app:srcCompat="@drawable/iced_coffee" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

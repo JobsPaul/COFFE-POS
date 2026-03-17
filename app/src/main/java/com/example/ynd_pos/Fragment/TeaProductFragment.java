@@ -1,0 +1,114 @@
+package com.example.ynd_pos.Fragment;
+
+import android.app.Activity;
+import android.os.Bundle;
+
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import com.example.ynd_pos.AdapterView.RecyclerAdapterProduct;
+import com.example.ynd_pos.Model.ICallAdapterProduct;
+import com.example.ynd_pos.R;
+
+import java.util.ArrayList;
+
+/**
+ * A simple {@link Fragment} subclass.
+ * Use the {@link TeaProductFragment#newInstance} factory method to
+ * create an instance of this fragment.
+ */
+public class TeaProductFragment extends Fragment implements ICallAdapterProduct {
+
+    // TODO: Rename parameter arguments, choose names that match
+    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
+    private static final String ARG_PARAM1 = "param1";
+    private static final String ARG_PARAM2 = "param2";
+
+    // TODO: Rename and change types of parameters
+    private String mParam1;
+    private String mParam2;
+
+    public TeaProductFragment() {
+        // Required empty public constructor
+    }
+
+    public interface onSomeEventListener2 {
+        void someEvent2(ArrayList<String> s);
+    }
+
+    onSomeEventListener2 someEventListener2;
+    RecyclerView recyclerView;
+    RecyclerAdapterProduct recyclerAdapterProduct;
+
+    /**
+     * Use this factory method to create a new instance of
+     * this fragment using the provided parameters.
+     *
+     * @param param1 Parameter 1.
+     * @param param2 Parameter 2.
+     * @return A new instance of fragment TeaProductFragment.
+     */
+    // TODO: Rename and change types and number of parameters
+    public static TeaProductFragment newInstance(String param1, String param2) {
+        TeaProductFragment fragment = new TeaProductFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_PARAM1, param1);
+        args.putString(ARG_PARAM2, param2);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    @Override
+    public void onAttach(Activity activity) {
+        super.onAttach(activity);
+        try {
+            someEventListener2 = (TeaProductFragment.onSomeEventListener2) activity;
+        } catch (ClassCastException e) {
+            throw new ClassCastException(activity.toString() + " must implement onSomeEventListener");
+        }
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            mParam1 = getArguments().getString(ARG_PARAM1);
+            mParam2 = getArguments().getString(ARG_PARAM2);
+        }
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+        //return inflater.inflate(R.layout.fragment_tea_product, container, false);
+
+        ArrayList<String> listTest = new ArrayList<String>();
+        listTest.add("Volvo");
+        listTest.add("BMW");
+
+        ViewGroup root = (ViewGroup) inflater.inflate(R.layout.fragment_coffee_product, null);
+
+        recyclerView = (RecyclerView) root.findViewById(R.id.listHoldBillRecyclerView);
+        LinearLayoutManager llm = new LinearLayoutManager(getActivity());
+        recyclerAdapterProduct = new RecyclerAdapterProduct(listTest, getContext(), this::onAdapterItemClick);
+        llm.setOrientation(LinearLayoutManager.VERTICAL);
+        recyclerView.setLayoutManager(llm);
+        recyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
+        recyclerView.setAdapter(recyclerAdapterProduct);
+
+        return root;
+    }
+
+    @Override
+    public void onAdapterItemClick(ArrayList<String> item) {
+        someEventListener2.someEvent2(item);
+        System.out.println("KUY : 55555555555555555555");
+    }
+}
